@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SARJAS | Фильмы онлайн</title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="logo">SARJAS</div>
+  <ul class="nav-links">
+    <li><a href="#">Главная</a></li>
+    <li><a href="#">Каналы</a></li>
+    <li><a href="#" class="active">Фильмы</a></li>
+    <li><a href="#">Сериалы</a></li>
+  </ul>
+  <div class="nav-right">
+    <label class="theme-toggle" title="Сменить тему">
+      <input type="checkbox" id="theme-checkbox">
+      <div class="toggle-track">
+        <span class="toggle-icon-moon">🌙</span>
+        <span class="toggle-icon-sun">☀️</span>
+      </div>
+      <div class="toggle-thumb"></div>
+    </label>
+    <button class="btn btn-ghost" id="login-btn">Войти</button>
+  </div>
+</nav>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">&#215;</button>
+
+    <!-- ВХОД -->
+    <div id="view-login">
+      <div class="modal-logo">SARJAS</div>
+      <div class="modal-subtitle">Войдите в свой аккаунт</div>
+      <div class="modal-field">
+        <label>Логин</label>
+        <input type="text" id="input-login" placeholder="Введите логин">
+      </div>
+      <div class="modal-field">
+        <label>Пароль</label>
+        <input type="password" id="input-password" placeholder="Введите пароль">
+      </div>
+      <div class="modal-error" id="login-error"></div>
+      <button class="modal-btn" id="btn-login">Войти</button>
+      <div class="modal-switch">
+        Нет аккаунта? <span id="go-register">Зарегистрироваться</span>
+      </div>
+      <div class="modal-hints">
+        <div class="modal-hints-title">Тестовые аккаунты</div>
+        <div class="modal-hint-row">
+          <span class="hint-badge admin">ADMIN</span>
+          <span class="hint-creds">admin / admin123</span>
+        </div>
+        <div class="modal-hint-row">
+          <span class="hint-badge user">USER</span>
+          <span class="hint-creds">user / user123</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- РЕГИСТРАЦИЯ -->
+    <div id="view-register" style="display:none;">
+      <div class="modal-logo">SARJAS</div>
+      <div class="modal-subtitle">Создайте аккаунт</div>
+      <div class="modal-field">
+        <label>Имя</label>
+        <input type="text" id="reg-name" placeholder="Ваше имя">
+      </div>
+      <div class="modal-field">
+        <label>Логин</label>
+        <input type="text" id="reg-login" placeholder="Придумайте логин">
+      </div>
+      <div class="modal-field">
+        <label>Пароль</label>
+        <input type="password" id="reg-password" placeholder="Придумайте пароль">
+      </div>
+      <div class="modal-field">
+        <label>Повторите пароль</label>
+        <input type="password" id="reg-password2" placeholder="Повторите пароль">
+      </div>
+      <div class="modal-error" id="reg-error"></div>
+      <button class="modal-btn" id="btn-register">Зарегистрироваться</button>
+      <div class="modal-switch">
+        Уже есть аккаунт? <span id="go-login">Войти</span>
+      </div>
+    </div>
+
+    <!-- ПРОФИЛЬ -->
+    <div id="view-logged" style="display:none;">
+      <div class="modal-logo">SARJAS</div>
+      <div class="modal-logged">
+        <p>Добро пожаловать,<br><span id="logged-name"></span></p>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:20px;" id="logged-role"></p>
+        <button class="modal-logout" id="btn-logout">Выйти из аккаунта</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-bg">
+    <img src="./oz4U9eA6ilYf1tyiVuGmkftdLac.webp" alt="">
+  </div>
+  <div class="hero-noise"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Новый SARJAS с новыми трейлерами</div>
+    <h1>Твое сердце —<br>Будет разбито</h1>
+    <p>С Оксаной Акиньшиной и Дмитрием Чеботаревым.<br>SARJAS с доступом к кино, музыке и книгам.</p>
+    <div class="hero-btns">
+      <button class="btn btn-red">СМОТРЕТЬ</button>
+      <button class="btn btn-ghost">СКАЧАТЬ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ТОП ФИЛЬМОВ ===== -->
+<div class="section">
+  <div class="section-header">
+    <h2>Топ фильмов за месяц</h2>
+  </div>
+  <div class="carousel-outer">
+    <button class="arrow prev" id="top-prev">&#8249;</button>
+    <div class="carousel-mask">
+      <div class="carousel-track" id="top-track">
+        <div class="film-card"><div class="poster"><img src="./алиса.jpg" alt="Алиса" onerror="this.src='https://placehold.co/148x210/1a2a4a/white?text=Алиса'"></div><div class="film-title">Алиса в Стране Чудес</div><div class="film-meta">2025 · Фэнтези · 12+</div></div>
+        <div class="film-card"><div class="poster"><img src="./мужправ.jpg" alt="Правила" onerror="this.src='https://placehold.co/148x210/3a2010/white?text=Правила'"></div><div class="film-title">Мужские правила моего деда</div><div class="film-meta">2025 · Комедия · 12+</div></div>
+        <div class="film-card"><div class="poster"><img src="./горнич.jpeg" alt="Горничная" onerror="this.src='https://placehold.co/148x210/0f1f30/white?text=Горничная'"></div><div class="film-title">Горничная</div><div class="film-meta">2025 · Драма · 18+</div></div>
+        <div class="film-card"><div class="poster"><img src="./сказка.jpg" alt="Салтан" onerror="this.src='https://placehold.co/148x210/251040/white?text=Салтан'"></div><div class="film-title">Сказка о царе Салтане</div><div class="film-meta">2026 · Фэнтези · 6+</div></div>
+        <div class="film-card"><div class="poster"><img src="./чебур.jpg" alt="Чебурашка" onerror="this.src='https://placehold.co/148x210/302010/white?text=Чебурашка'"></div><div class="film-title">Чебурашка 2</div><div class="film-meta">2025 · Семейное · 0+</div></div>
+        <div class="film-card"><div class="poster"><img src="./домовен.jpg" alt="Кузя" onerror="this.src='https://placehold.co/148x210/0f2a1a/white?text=Кузя'"></div><div class="film-title">Домовёнок Кузя</div><div class="film-meta">2024 · Мультфильм · 0+</div></div>
+        <div class="film-card"><div class="poster"><img src="./жизповыз.jpg" alt="Вызов" onerror="this.src='https://placehold.co/148x210/2a0f20/white?text=Вызов'"></div><div class="film-title">Жизнь по вызову</div><div class="film-meta">2024 · Драма · 18+</div></div>
+        <div class="film-card"><div class="poster"><img src="./папиныдоч.jpg" alt="Дочки" onerror="this.src='https://placehold.co/148x210/152510/white?text=Дочки'"></div><div class="film-title">Папины дочки</div><div class="film-meta">2025 · Комедия · 6+</div></div>
+        <div class="film-card"><div class="poster"><img src="./малыш.jpg" alt="Малыш" onerror="this.src='https://placehold.co/148x210/1e1010/white?text=Малыш'"></div><div class="film-title">Малыш</div><div class="film-meta">2025 · Боевик · 18+</div></div>
+        <div class="film-card"><div class="poster"><img src="./фильмфиль.jpg" alt="Фильм" onerror="this.src='https://placehold.co/148x210/10102a/white?text=Фильм'"></div><div class="film-title">Фильм о фильме</div><div class="film-meta">2026 · Документальный · 6+</div></div>
+        <div class="film-card"><div class="poster"><img src="./мужправ.jpg" alt="Правила2" onerror="this.src='https://placehold.co/148x210/3a2010/white?text=Правила'"></div><div class="film-title">Мужские правила моего деда</div><div class="film-meta">2025 · Комедия · 12+</div></div>
+        <div class="film-card"><div class="poster"><img src="./горнич.jpeg" alt="Горничная2" onerror="this.src='https://placehold.co/148x210/0f1f30/white?text=Горничная'"></div><div class="film-title">Горничная</div><div class="film-meta">2025 · Драма · 18+</div></div>
+        <div class="film-card"><div class="poster"><img src="./папиныдоч.jpg" alt="Дочки2" onerror="this.src='https://placehold.co/148x210/152510/white?text=Дочки'"></div><div class="film-title">Папины дочки</div><div class="film-meta">2025 · Комедия · 6+</div></div>
+        <div class="film-card"><div class="poster"><img src="./малыш.jpg" alt="Малыш2" onerror="this.src='https://placehold.co/148x210/1e1010/white?text=Малыш'"></div><div class="film-title">Малыш</div><div class="film-meta">2025 · Боевик · 18+</div></div>
+      </div>
+    </div>
+    <button class="arrow next" id="top-next">&#8250;</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== ОРИГИНАЛЫ ===== -->
+<div class="section">
+  <div class="section-header">
+    <h2>Оригинальные фильмы</h2>
+  </div>
+  <div class="carousel-outer">
+    <button class="arrow prev" id="orig-prev">&#8249;</button>
+    <div class="carousel-mask">
+      <div class="carousel-track" id="orig-track">
+        <div class="wide-card"><div class="wide-poster"><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=520&h=292&fit=crop" alt="Я иду играть"><div style="position:absolute;bottom:8px;right:8px;font-size:11px;font-weight:500;color:#f5c842;background:rgba(0,0,0,0.5);padding:2px 6px;border-radius:12px">★ 8.2</div></div><div class="wide-body"><h3>Я иду играть</h3><p>Трогательная история о детстве, мечтах и первой любви.</p><div class="wide-footer"><span class="genre-tag">Драма</span><span>12+</span></div></div></div>
+        <div class="wide-card"><div class="wide-poster"><img src="./матьсына.jpg" alt="Мать моего сына" onerror="this.src='https://placehold.co/260x146/1a0a2a/white?text=Мать'"><div style="position:absolute;bottom:8px;right:8px;font-size:11px;font-weight:500;color:#f5c842;background:rgba(0,0,0,0.5);padding:2px 6px;border-radius:12px">★ 8.3</div></div><div class="wide-body"><h3>Мать моего сына</h3><p>Две женщины, один мужчина. Кто победит?</p><div class="wide-footer"><span class="genre-tag">Мелодрама</span><span>16+</span></div></div></div>
+        <div class="wide-card"><div class="wide-poster"><img src="./rjytwktnj.jpeg" alt="Кончится лето" onerror="this.src='https://placehold.co/260x146/0a2a1a/white?text=Лето'"><div style="position:absolute;bottom:8px;right:8px;font-size:11px;font-weight:500;color:#f5c842;background:rgba(0,0,0,0.5);padding:2px 6px;border-radius:12px">★ 8.2</div></div><div class="wide-body"><h3>Кончится лето</h3><p>Последнее лето детства, которое изменит всё.</p><div class="wide-footer"><span class="genre-tag">Драма</span><span>12+</span></div></div></div>
+        <div class="wide-card"><div class="wide-poster"><img src="./Девятаев.jpg" alt="Девятаев" onerror="this.src='https://placehold.co/260x146/1a1a0a/white?text=Девятаев'"><div style="position:absolute;bottom:8px;right:8px;font-size:11px;font-weight:500;color:#f5c842;background:rgba(0,0,0,0.5);padding:2px 6px;border-radius:12px">★ 8.7</div></div><div class="wide-body"><h3>Девятаев</h3><p>Реальная история побега советского лётчика.</p><div class="wide-footer"><span class="genre-tag">Военный</span><span>16+</span></div></div></div>
+        <div class="wide-card"><div class="wide-poster"><img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=520&h=292&fit=crop" alt="Почтарь"><div style="position:absolute;bottom:8px;right:8px;font-size:11px;font-weight:500;color:#f5c842;background:rgba(0,0,0,0.5);padding:2px 6px;border-radius:12px">★ 8.4</div></div><div class="wide-body"><h3>Почтарь</h3><p>Его оружие — письма, его сила — в сострадании.</p><div class="wide-footer"><span class="genre-tag">Военный</span><span>12+</span></div></div></div>
+        <div class="wide-card"><div class="wide-poster"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=520&h=292&fit=crop" alt="Одним днём"><div style="position:absolute;bottom:8px;right:8px;font-size:11px;font-weight:500;color:#f5c842;background:rgba(0,0,0,0.5);padding:2px 6px;border-radius:12px">★ 8.0</div></div><div class="wide-body"><h3>Одним днём</h3><p>24 часа, которые изменят судьбу семьи.</p><div class="wide-footer"><span class="genre-tag">Драма</span><span>16+</span></div></div></div>
+      </div>
+    </div>
+    <button class="arrow next" id="orig-next">&#8250;</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== КОМЕДИИ ===== -->
+<div class="section">
+  <div class="section-header">
+    <h2>Комедии</h2>
+  </div>
+  <div class="carousel-outer">
+    <button class="arrow prev" id="com-prev">&#8249;</button>
+    <div class="carousel-mask">
+      <div class="carousel-track" id="com-track">
+        <div class="film-card"><div class="poster"><img src="./конецсл.jpg" alt="Конец славы" onerror="this.src='https://placehold.co/148x210/251500/white?text=Слава'"></div><div class="film-title">Конец славы</div><div class="film-meta">2025 · Комедия · 18+</div></div>
+        <div class="film-card"><div class="poster"><img src="./Уволить Жору.jpg" alt="Уволить Жору" onerror="this.src='https://placehold.co/148x210/152500/white?text=Жора'"></div><div class="film-title">Уволить Жору</div><div class="film-meta">2025 · Комедия · 18+</div></div>
+        <div class="film-card"><div class="poster"><img src="./Шальная императрица.webp" alt="Императрица" onerror="this.src='https://placehold.co/148x210/1a0a2a/white?text=Императрица'"></div><div class="film-title">Шальная императрица</div><div class="film-meta">2025 · Комедия · 18+</div></div>
+        <div class="film-card"><div class="poster"><img src="./папа.jpg" alt="Папа может" onerror="this.src='https://placehold.co/148x210/0a1525/white?text=Папа'"></div><div class="film-title">Папа может</div><div class="film-meta">2025 · Комедия · 12+</div></div>
+        <div class="film-card"><div class="poster"><img src="./простокв.webp" alt="Простоквашино" onerror="this.src='https://placehold.co/148x210/00152a/white?text=Простоквашино'"></div><div class="film-title">Простоквашино</div><div class="film-meta">2025 · Мультфильм · 0+</div></div>
+        <div class="film-card"><div class="poster"><img src="./драники.jpg" alt="Драники" onerror="this.src='https://placehold.co/148x210/2a0010/white?text=Драники'"></div><div class="film-title">Драники</div><div class="film-meta">2025 · Комедия · 12+</div></div>
+        <div class="film-card"><div class="poster"><img src="./гуляйв.webp" alt="Гуляй Вася" onerror="this.src='https://placehold.co/148x210/1a2510/white?text=Вася'"></div><div class="film-title">Гуляй, Вася!</div><div class="film-meta">2023 · Комедия · 18+</div></div>
+        <div class="film-card"><div class="poster"><img src="./Роман с того света.jpg" alt="Роман" onerror="this.src='https://placehold.co/148x210/201525/white?text=Роман'"></div><div class="film-title">Роман с того света</div><div class="film-meta">2025 · Комедия · 16+</div></div>
+        <div class="film-card"><div class="poster"><img src="./конецсл.jpg" alt="Конец2" onerror="this.src='https://placehold.co/148x210/251500/white?text=Слава'"></div><div class="film-title">Конец славы</div><div class="film-meta">2025 · Комедия · 18+</div></div>
+        <div class="film-card"><div class="poster"><img src="./Уволить Жору.jpg" alt="Жора2" onerror="this.src='https://placehold.co/148x210/152500/white?text=Жора'"></div><div class="film-title">Уволить Жору</div><div class="film-meta">2025 · Комедия · 18+</div></div>
+        <div class="film-card"><div class="poster"><img src="./гуляйв.webp" alt="Вася2" onerror="this.src='https://placehold.co/148x210/1a2510/white?text=Вася'"></div><div class="film-title">Гуляй, Вася!</div><div class="film-meta">2023 · Комедия · 18+</div></div>
+        <div class="film-card"><div class="poster"><img src="./Роман с того света.jpg" alt="Роман2" onerror="this.src='https://placehold.co/148x210/201525/white?text=Роман'"></div><div class="film-title">Роман с того света</div><div class="film-meta">2025 · Комедия · 16+</div></div>
+      </div>
+    </div>
+    <button class="arrow next" id="com-next">&#8250;</button>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-links">
+    <a href="#">Справка</a>
+    <a href="#">Обратная связь</a>
+    <a href="#">Пользовательское соглашение</a>
+    <a href="#">Политика конфиденциальности</a>
+  </div>
+  <div class="footer-copy">© 2026 ООО «SARJAS». Все права защищены. 14+</div>
+</footer>
+
+<script src="./script.js"></script>
+</body>
+</html>
